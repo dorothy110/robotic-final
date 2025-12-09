@@ -1,0 +1,4 @@
+# IK-related (Experiment 1: damping)
+IK_ITERS   = 80
+IK_TOL     = 1e-6
+IK_DAMPING = 0.0  # 改这个就可以做不同 damping 条件的实验

@@ -1,0 +1,186 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BakelitePlastic.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Plaster.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Plate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/components/protos/HotPlate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Cookware.proto"
+
+WorldInfo {
+  info [
+    "This example showcases Franka Emika's Panda robot in a factory setting."
+  ]
+  title "Panda demo"
+  basicTimeStep 16
+}
+DEF VIEWPOINT Viewpoint {
+  orientation -0.25905496572827463 0.8258754105384134 0.5008196591583937 1.012202144337546
+  position -0.8995724978540213 2.3632488639022373 1.6130822879964741
+  ambientOcclusionRadius 1
+}
+UR5e {
+  hidden position_0_0 0.025649542430134405
+  hidden rotation_1 0 0 1 0.02564954243013384
+  hidden position_1_0 -1.110031616354188
+  hidden linearVelocity_1 1.1845996589108703e-06 8.337038983290844e-06 6.957305057886081e-08
+  hidden angularVelocity_1 -9.390869703977713e-08 3.870386219480621e-07 0.0003012407310298486
+  hidden rotation_2 0 1 0 0.4607643836458084
+  hidden position_2_0 1.4848960463475787
+  hidden linearVelocity_2 -2.428208720104401e-05 -4.604590821544716e-05 2.7238909685970004e-06
+  hidden angularVelocity_2 2.6538787885786194e-05 1.4397864570563045e-06 0.0003005858942182643
+  hidden rotation_3 0 1 0 1.4848960463475787
+  hidden position_3_0 -1.9456110372901465
+  hidden linearVelocity_3 -9.421837352903528e-05 -1.3194343220366732e-05 5.544630957547365e-06
+  hidden angularVelocity_3 2.3386597339053e-06 6.827906599026192e-07 0.0003001688575917147
+  hidden rotation_4 0 -1 0 0.37481503729014387
+  hidden position_4_0 -1.5707950145498302
+  hidden linearVelocity_4 -0.0001601312977837093 -5.262253011783754e-05 6.2154981117974185e-06
+  hidden angularVelocity_4 2.9908192086605654e-05 1.3913802682215657e-06 0.0003001006802906773
+  hidden rotation_5 0 0 -1 1.5707950145498302
+  hidden position_5_0 1.596415799089339
+  hidden linearVelocity_5 -0.00018968853324601235 -5.328173178348542e-05 9.246897510176187e-06
+  hidden angularVelocity_5 2.9577637369164843e-05 1.4478629173471477e-05 0.0003000549127315772
+  hidden rotation_6 0 1 0 1.1151007970493858e-07
+  hidden linearVelocity_6 -0.00019061785743728005 -5.115591863379335e-05 9.25491749143008e-06
+  hidden angularVelocity_6 2.9579444879144397e-05 1.4471778209522953e-05 0.0003000548122799251
+  translation 0 2.2 0.7
+  rotation 0 0 1 1.570846325
+  controller "ur5e_controller"
+  supervisor TRUE
+}
+DEF ROBOTCOMMAND Pose {
+  translation -0.18 2.81 0.77
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          emissiveColor 0.6 0 0
+          specularColor 0.6 0 0
+        }
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+    }
+  ]
+}
+TexturedBackground {
+  texture "factory"
+  skybox FALSE
+}
+Floor {
+  translation 0 2.4 0
+  size 6.95 5
+  tileSize 2 2
+  appearance BakelitePlastic {
+    color "braun"
+  }
+}
+DEF ROOF Pose {
+  translation 0.06 5.545 3.65
+  rotation 0 1 0 3.141592644
+  children [
+    Shape {
+      appearance Plaster {
+        textureTransform TextureTransform {
+          scale 5.7 5.05
+        }
+      }
+      geometry Plane {
+        size 7.2 11.36
+      }
+    }
+  ]
+}
+Table {
+  translation 0 2.64217 -2.62797e-05
+  rotation 0 0 1 1.5708
+  name "table(4)"
+  size 1.2 2.2 0.7
+  feetSize 0.05 0.05
+  trayAppearance Parquetry {
+    type "light strip"
+    colorOverride 0.933333 0.8 0.8
+  }
+  legAppearance BrushedAluminium {
+    colorOverride 0.333 0.341 0.325
+  }
+}
+Pose {
+  translation 0.1 2.75 -0.27
+  children [
+    Pose {
+      translation 0.1 -0.1 0
+    }
+  ]
+}
+Wall {
+  translation 0.035 -0.025 0
+  rotation 0 0 1 4.712388966
+  name "wall(21)"
+  size 0.2 7.2 3.65
+  appearance Plaster {
+    colorOverride 1 0.7 0.7
+    textureTransform TextureTransform {
+      scale 3.7 2.4
+    }
+  }
+}
+Group {
+}
+Plate {
+  translation 0.4830020004061478 2.870930001372476 0.6999614823932939
+  rotation 0.705428398614687 -0.7078598944064588 0.036126781185088275 0.00020816913618316318
+}
+DEF HOTPLATE HotPlate {
+  translation -0.0633467 2.94371 0.67
+}
+
+DEF POT Cookware {
+  translation -0.18469655803326823 2.9759337033106483 0.6991797967664316
+  rotation -0.008364788645519827 -0.009528228043237191 0.999919618360032 1.6182693753447883
+}
+
+Solid {
+  translation -0.028778 2.84904 0.749954
+  rotation 1.32723e-16 -2.05428e-16 -1 0.0609192
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.7 0.7
+      }
+      geometry Box {
+        size 0.1 0.1 0.1
+      }
+    }
+  ]
+  name "obstacle1"
+  boundingObject Box {
+    size 0.1 0.1 0.1
+  }
+}
+Solid {
+  translation 0.286975 2.97123 0.749954
+  rotation 1.020871998502981e-05 9.459575566937156e-06 0.9999999999031491 1.2650393212965917e-12
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.7 0.7
+      }
+      geometry Box {
+        size 0.1 0.1 0.1
+      }
+    }
+  ]
+  name "obstacle2"
+  boundingObject Box {
+    size 0.1 0.1 0.1
+  }
+}
